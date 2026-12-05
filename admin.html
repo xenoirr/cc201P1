@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINEKULTURA | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="page">
+        <section class="section">
+            <div class="section-heading"><h1>Admin Panel</h1><button type="button" id="adminLogout" class="secondary-button">Log Out</button></div>
+            <p class="muted intro">Add, edit, and remove films from the collection.</p>
+
+            <form id="movieForm" class="panel admin-form">
+                <h2 id="formHeading">Add New Film</h2>
+                <input type="hidden" id="editIndex" value="-1">
+
+                <label for="movieTitle">Film Title</label>
+                <input id="movieTitle" type="text" required>
+
+                <label for="movieYear">Release Year</label>
+                <input id="movieYear" type="number" min="1890" max="2100" required>
+
+                <label for="movieDirector">Director</label>
+                <input id="movieDirector" type="text" required>
+
+                <label for="movieGenre">Genre</label>
+                <select id="movieGenre" required></select>
+
+                <label for="movieSynopsis">Synopsis (optional)</label>
+                <textarea id="movieSynopsis" rows="3" placeholder="You can add the synopsis later."></textarea>
+
+                <label for="moviePosterUrl">Movie Poster Image URL</label>
+                <input id="moviePosterUrl" type="url" placeholder="Paste an image link (https://...)">
+
+                <label for="moviePosterFile">Or Upload a Poster from Your Device</label>
+                <input id="moviePosterFile" type="file" accept="image/*">
+                <div id="posterPreviewBox" class="admin-poster-preview">
+                    <span>Poster preview will appear here</span>
+                </div>
+                <button type="button" class="secondary-button" id="removePosterButton">Remove Poster</button>
+
+                <div class="trending-choice">
+                    <label class="trending-label" for="movieTrending">
+                        <input id="movieTrending" type="checkbox">
+                        Feature this film in Trending
+                    </label>
+                    <p class="muted">When selected, this film can appear in the Trending Film area on the Home page.</p>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" id="saveMovieButton">Add Film</button>
+                    <button type="button" class="secondary-button" id="clearMovieButton">Clear</button>
+                </div>
+            </form>
+
+            <div class="section-heading admin-list-heading">
+                <h2>Film Collection</h2>
+                <span id="adminFilmCount" class="muted"></span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Film</th><th>Year</th><th>Director</th><th>Genre</th><th>Trending</th><th>Actions</th></tr></thead>
+                    <tbody id="adminMovieRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script>
+        if (sessionStorage.getItem("sinekulturaAdminLoggedIn") !== "yes") {
+            window.location.replace("admin-login.html");
+        }
+    </script>
+    <script src="movies.js"></script>
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        var logoutButton = document.getElementById("adminLogout");
+        if (logoutButton) {
+            logoutButton.addEventListener("click", function () {
+                sessionStorage.removeItem("sinekulturaAdminLoggedIn");
+                window.location.href = "admin-login.html";
+            });
+        }
+    </script>
+</body>
+</html>

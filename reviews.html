@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINEKULTURA | Reviews</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="page narrow">
+        <section class="section">
+            <h1>Film Reviews</h1>
+            <p class="muted intro">Share your thoughts about Filipino films.</p>
+
+            <form id="reviewForm" class="panel">
+                <h2>Write a Review</h2>
+                <label for="reviewFilm">Film Title</label>
+                <select id="reviewFilm" required></select>
+
+                <label for="reviewName">Your Name</label>
+                <input id="reviewName" type="text" placeholder="Enter your name" required>
+
+                <label for="reviewRating">Your Rating</label>
+                <select id="reviewRating" required>
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★ - Very Good</option>
+                    <option value="3">★★★ - Good</option>
+                    <option value="2">★★ - Fair</option>
+                    <option value="1">★ - Poor</option>
+                </select>
+
+                <label for="reviewText">Your Review</label>
+                <textarea id="reviewText" rows="5" placeholder="Write your thoughts about the film..." required></textarea>
+                <button type="submit">Submit Review</button>
+            </form>
+
+            <h2 class="subheading">Submitted Reviews</h2>
+            <div id="allReviews"></div>
+        </section>
+    </main>
+    <script src="movies.js"></script>
+    <script src="common.js"></script>
+    <script src="reviews.js"></script>
+</body>
+</html>

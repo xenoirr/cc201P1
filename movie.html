@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINEKULTURA | Film Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="page">
+        <a class="back-link" href="javascript:history.back()">← Back</a>
+        <section id="movieDetails" class="details-layout"></section>
+
+        <section class="section details-section">
+            <h2>Synopsis</h2>
+            <p id="movieSynopsis" class="synopsis-text">Synopsis will be added soon.</p>
+        </section>
+
+        <section class="section details-section">
+            <h2>Ratings and Reviews</h2>
+            <div id="movieRatingSummary" class="rating-summary"></div>
+
+            <form id="detailReviewForm" class="panel review-form">
+                <h3>Write a Review</h3>
+                <label for="detailReviewer">Your Name</label>
+                <input id="detailReviewer" type="text" required>
+                <label for="detailRating">Your Rating</label>
+                <select id="detailRating">
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★ - Very Good</option>
+                    <option value="3">★★★ - Good</option>
+                    <option value="2">★★ - Fair</option>
+                    <option value="1">★ - Poor</option>
+                </select>
+                <label for="detailReviewText">Your Review</label>
+                <textarea id="detailReviewText" rows="4" required></textarea>
+                <button type="submit">Submit Review</button>
+            </form>
+            <div id="movieReviews"></div>
+        </section>
+    </main>
+    <script src="movies.js"></script>
+    <script src="common.js"></script>
+    <script src="movie.js"></script>
+</body>
+</html>

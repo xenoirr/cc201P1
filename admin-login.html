@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINEKULTURA | Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main class="page login-page">
+        <section class="login-panel">
+            <p class="login-eyebrow">SINEKULTURA</p>
+            <h1>Admin Login</h1>
+            <p class="muted login-intro">Sign in to manage the film collection.</p>
+
+            <form id="adminLoginForm">
+                <label for="adminUsername">Username</label>
+                <input type="text" id="adminUsername" placeholder="Enter username" autocomplete="username" required>
+
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password" required>
+
+                <p id="loginMessage" class="login-message"></p>
+                <button type="submit" class="login-button">Log In</button>
+            </form>
+
+            <a class="login-back" href="index.html">← Back to Home</a>
+        </section>
+    </main>
+
+    <script src="movies.js"></script>
+    <script src="common.js"></script>
+    <script src="admin-login.js"></script>
+</body>
+</html>
